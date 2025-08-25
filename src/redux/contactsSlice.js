@@ -10,11 +10,11 @@ const contactsSlice = createSlice({
       reducer(state, action) {
         state.items.push(action.payload);
       },
-      prepare(value) {
+      prepare(name, number) {
         return {
           payload: {
-            name: value.name,
-            number: value.number,
+            name,
+            number,
             id: nanoid(),
           },
         };
